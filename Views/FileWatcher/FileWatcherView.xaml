@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="FolderWatcher.Views.FileWatcher.FileWatcherView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:fileWatcher="clr-namespace:FolderWatcher.ViewModels.FileWatcher"
+        mc:Ignorable="d" d:DesignWidth="400" Padding="0">
+<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="4"/>
+			<RowDefinition Height="200"/>
+		</Grid.RowDefinitions>
+
+		<StackPanel Grid.Row="0" Grid.Column="0" Margin="5" Orientation="Horizontal">
+			<StackPanel Orientation="Horizontal">
+				<Button Margin="2" Command="{Binding AddCommand}" Style="{StaticResource ButtonStyle}">
+					<StackPanel Orientation="Horizontal">
+						<Image Margin="2" Source="\Resources\Add.png" Width="16" Height="16"/>
+						<TextBlock Margin="4" Text="Add"/>
+					</StackPanel>
+				</Button>
+			</StackPanel>
+
+			<StackPanel Orientation="Horizontal" Margin="10,5,5,5">
+				<Button Margin="2" Command="{Binding CopyAllCommand}" Style="{StaticResource ButtonStyle}">
+					<StackPanel Orientation="Horizontal">
+						<Image Margin="2" Source="\Resources\Copy.png" Width="16" Height="16"/>
+						<TextBlock Margin="4" Text="Copy All"/>
+					</StackPanel>
+				</Button>
+			</StackPanel>
+
+			<ComboBox Margin="10,0,0,0" 
+			          ItemsSource="{x:Static fileWatcher:FileWatcherViewModel.FilterTypes}" 
+			          SelectedItem="{Binding SelectedFilter}">
+			</ComboBox>
+		</StackPanel>
+
+		<ItemsControl Grid.Row="1" Grid.Column="0" Margin="5" 
+		              ItemsSource="{Binding VisibleFileWatcherItems}"/>
+
+		<GridSplitter Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch"/>
+
+		<Grid Grid.Row="3" Grid.Column="0" Margin="5">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="*"/>
+			</Grid.RowDefinitions>
+			<Button Margin="2" Command="{Binding ClearCommand}" Style="{StaticResource ButtonStyle}" HorizontalAlignment="Right">
+				<StackPanel Orientation="Horizontal">
+					<Image Margin="2" Source="\Resources\Broom.png" Width="16" Height="16"/>
+					<TextBlock Margin="4" Text="Clear"/>
+				</StackPanel>
+			</Button>
+
+			<ListBox Grid.Row="1" ItemsSource="{Binding FilesMoved}" />
+		</Grid>
+	</Grid>
+
+</UserControl>

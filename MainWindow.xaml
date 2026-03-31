@@ -1,0 +1,56 @@
+﻿<Window x:Class="FolderWatcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+				xmlns:fileWatcherViews="clr-namespace:FolderWatcher.Views.FileWatcher"
+        xmlns:fileWatcher="clr-namespace:FolderWatcher.ViewModels.FileWatcher"
+        xmlns:folderMapping="clr-namespace:FolderWatcher.ViewModels.FolderMapping"
+        xmlns:folderMappingViews="clr-namespace:FolderWatcher.Views.FolderMapping"
+        xmlns:Notes="clr-namespace:FolderWatcher.ViewModels.Notes"
+        xmlns:notes="clr-namespace:FolderWatcher.Views.Notes"
+        mc:Ignorable="d" 
+				Icon="Resources/Folder.png"
+        Title="File Watcher" Height="900" Width="1200">
+  <Window.Resources>
+	  <ResourceDictionary>
+
+		  <DataTemplate DataType="{x:Type folderMapping:FolderMappingViewModel}">
+			  <folderMappingViews:FolderMappingView/>
+		  </DataTemplate>
+
+		  <DataTemplate DataType="{x:Type folderMapping:FolderMappingItemViewModel}">
+			  <folderMappingViews:FolderMappingItemView/>
+		  </DataTemplate>
+
+			<DataTemplate DataType="{x:Type fileWatcher:FileWatcherViewModel}">
+				<fileWatcherViews:FileWatcherView/>
+			</DataTemplate>
+
+			<DataTemplate DataType="{x:Type fileWatcher:FileWatcherItemViewModel}">
+				<fileWatcherViews:FileWatcherItemView/>
+			</DataTemplate>
+
+		  <DataTemplate DataType="{x:Type Notes:NotesViewModel}">
+			  <notes:NotesView/>
+		  </DataTemplate>
+
+		</ResourceDictionary>
+  </Window.Resources>
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="200"/>
+			<ColumnDefinition Width="4"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<ListBox Grid.Row="0" Grid.Column="0" ItemsSource="{Binding Features}"
+		         SelectedItem="{Binding SelectedFeature}">
+		</ListBox>
+
+		<GridSplitter Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" Width="4" VerticalAlignment="Stretch"/>
+
+		<ContentControl Grid.Row="0" Grid.Column="2" Content="{Binding SelectedViewModel}"/>
+
+	</Grid>
+</Window>

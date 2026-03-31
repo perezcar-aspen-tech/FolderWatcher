@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+	  <UseWindowsForms>true</UseWindowsForms>
+	  <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Add.png" />
+    <None Remove="Resources\Broom.png" />
+    <None Remove="Resources\Copy.png" />
+    <None Remove="Resources\Delete.png" />
+    <None Remove="Resources\Folder.png" />
+    <None Remove="Resources\Pencil.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Add.png" />
+    <Resource Include="Resources\Broom.png" />
+    <Resource Include="Resources\Copy.png" />
+    <Resource Include="Resources\Delete.png" />
+    <Resource Include="Resources\Folder.png" />
+    <Resource Include="Resources\Pencil.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Converters\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.141" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,100 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:FolderWatcher.Converters"
+                    xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:behaviors="clr-namespace:FolderWatcher.Behaviors">
+
+	<BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+	<converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+	
+	<!-- Override TextBox style to hide clear button -->
+	<Style x:Key="NoClearButtonTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="TextBox">
+					<Border Background="{TemplateBinding Background}"
+					        BorderBrush="{TemplateBinding BorderBrush}"
+					        BorderThickness="{TemplateBinding BorderThickness}">
+						<ScrollViewer x:Name="PART_ContentHost"
+						              Margin="0"
+						              Focusable="false" />
+					</Border>
+        </ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+	<Thickness x:Key="ListBoxItemPadding">12</Thickness>
+	<Thickness x:Key="ListBoxItemMargin">0</Thickness>
+
+	<Style x:Key="EditorListBoxItemStyle" TargetType="{x:Type ListBoxItem}">
+		<Setter Property="Foreground" Value="{DynamicResource ListBoxItemForeground}" />
+		<Setter Property="Background" Value="Transparent" />
+		<Setter Property="BorderBrush" Value="Transparent" />
+		<Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" />
+		<Setter Property="VerticalContentAlignment" Value="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" />
+		<Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultCollectionFocusVisualStyle}" />
+		<Setter Property="Margin" Value="{DynamicResource ListBoxItemMargin}" />
+		<Setter Property="BorderThickness" Value="1" />
+		<Setter Property="Padding" Value="{DynamicResource ListBoxItemPadding}" />
+		<Setter Property="Border.CornerRadius" Value="0" />
+		<Setter Property="SnapsToDevicePixels" Value="True" />
+		<Setter Property="OverridesDefaultStyle" Value="True" />
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="{x:Type ListBoxItem}">
+					<Grid>
+						<Grid.RowDefinitions>
+								<RowDefinition Height="*"/>
+							</Grid.RowDefinitions>
+
+							<Border x:Name="Border" Margin="0" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" 
+						        BorderThickness="{TemplateBinding BorderThickness}" 
+						        BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="{TemplateBinding Border.CornerRadius}"
+						        Visibility="{Binding CanEdit, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+					
+							<ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+							                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+							</Border>
+
+            <TextBox x:Name="TopicTextBox" Visibility="{Binding CanEdit, Converter={StaticResource BooleanToVisibilityConverter}}" 
+						         Text="{Binding Topic, Mode=TwoWay}" Margin="-2,0,0,0" Padding="12">
+              <b:Interaction.Behaviors>
+                <behaviors:SetFocusBehavior IsFocused="True"/>
+              </b:Interaction.Behaviors>
+             </TextBox>
+
+            <Button Margin="2" Command="{Binding EditCommand}" Padding="8,4,8,4" HorizontalAlignment="Right"
+						        Visibility="{TemplateBinding IsSelected, Converter={StaticResource BooleanToVisibilityConverter}}">
+								<StackPanel Orientation="Horizontal">
+									<Image Margin="0" Source="\Resources\Pencil.png" Width="16" Height="16"/>
+								</StackPanel>
+						</Button>
+					</Grid>
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsSelected" Value="True">
+							<Setter TargetName="Border" Property="Background" Value="{DynamicResource ListBoxItemSelectedBackgroundThemeBrush}" />
+							<Setter Property="Foreground" Value="{DynamicResource ListBoxItemSelectedForegroundThemeBrush}" />
+						</Trigger>
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsSelected" Value="False" />
+								<Condition Property="IsMouseOver" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="Border" Property="Background" Value="{DynamicResource ListBoxItemUnselectedBackgroundPointerOverThemeBrush}" />
+						</MultiTrigger>
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsSelected" Value="True" />
+								<Condition Property="IsMouseOver" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="Border" Property="Background" Value="{DynamicResource ListBoxItemSelectedBackgroundPointerOverThemeBrush}" />
+						</MultiTrigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+</ResourceDictionary>
