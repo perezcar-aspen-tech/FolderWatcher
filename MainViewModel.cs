@@ -10,7 +10,7 @@ namespace FolderWatcher
 	{
 		public MainViewModel()
 		{
-			Features = new ObservableCollection<string>() { "File Watcher", "Destination Mapping", "DMC3 Builder Notes" };
+			Features = ["File Watcher", "Destination Mapping", "DMC3 Builder Notes"];
 			SelectedFeature = Features[0];
 			FileWatcherViewModel.DeserializeFromFile();
 			FolderMappingViewModel.DeserializeFromFile();
